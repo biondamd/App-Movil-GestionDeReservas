@@ -2,6 +2,7 @@ package com.andesaventura.app.ui.fragments
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
@@ -103,14 +104,33 @@ class ContactosFragment : Fragment() {
         binding.tilMensaje.error = if (mensaje.length < 10) "Mínimo 10 caracteres" else null
         if (binding.tilNombre.error != null || binding.tilCorreo.error != null || binding.tilMensaje.error != null) return
 
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Mensaje enviado")
-            .setMessage("Gracias $nombre, te responderemos a $correo.\n\nMensaje:\n$mensaje")
-            .setPositiveButton("Aceptar", null)
-            .show()
-        binding.etNombre.text = null
-        binding.etCorreo.text = null
-        binding.etMensaje.text = null
+        val datos = hashMapOf(
+            "nombre" to nombre,
+            "correo" to correo,
+            "mensaje" to mensaje,
+            "usuario" to SessionManager(requireContext()).correo,
+            "fecha" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+        )
+        binding.btnEnviar.isEnabled = false
+        com.google.firebase.firestore.FirebaseFirestore.getInstance()
+            .collection("contactos").add(datos)
+            .addOnSuccessListener {
+                val b = _binding ?: return@addOnSuccessListener
+                b.btnEnviar.isEnabled = true
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Mensaje enviado")
+                    .setMessage("Gracias $nombre, te responderemos a $correo.\n\nMensaje:\n$mensaje")
+                    .setPositiveButton("Aceptar", null)
+                    .show()
+                b.etNombre.text = null
+                b.etCorreo.text = null
+                b.etMensaje.text = null
+            }
+            .addOnFailureListener {
+                val b = _binding ?: return@addOnFailureListener
+                b.btnEnviar.isEnabled = true
+                Toast.makeText(requireContext(), "No se pudo enviar: ${it.localizedMessage}", Toast.LENGTH_LONG).show()
+            }
     }
 
     override fun onDestroyView() {
