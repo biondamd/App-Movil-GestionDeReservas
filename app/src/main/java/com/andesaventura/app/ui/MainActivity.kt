@@ -30,6 +30,10 @@ class MainActivity : BaseActivity() {
         toggle.syncState()
 
         binding.navView.setNavigationItemSelectedListener { item ->
+            if (item.itemId == R.id.nav_cerrar_sesion) {
+                confirmarCerrarSesion()
+                return@setNavigationItemSelectedListener false
+            }
             mostrar(item.itemId)
             binding.drawerLayout.closeDrawer(GravityCompat.START)
             true
@@ -49,6 +53,23 @@ class MainActivity : BaseActivity() {
                 }
             }
         })
+    }
+
+    /** Cierra la sesión de Firebase y vuelve al Login sin permitir regresar con "Atrás". */
+    private fun confirmarCerrarSesion() {
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.menu_cerrar_sesion)
+            .setMessage("¿Deseas cerrar tu sesión?")
+            .setNegativeButton("Cancelar", null)
+            .setPositiveButton("Cerrar sesión") { _, _ ->
+                com.andesaventura.app.data.SessionManager(this).cerrar()
+                startActivity(
+                    android.content.Intent(this, LoginActivity::class.java)
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                )
+                finish()
+            }
+            .show()
     }
 
     private fun mostrar(itemId: Int) {
