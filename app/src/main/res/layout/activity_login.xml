@@ -79,14 +79,12 @@
             android:text="@string/ingresar"
             app:icon="@drawable/ic_login" />
 
-        <TextView
-            style="@style/TextoParrafo"
-            android:layout_width="match_parent"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIrRegistro"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:text="@string/credenciales_demo"
-            android:textColor="@color/texto_secundario"
-            android:textSize="14sp" />
+            android:layout_marginTop="12dp"
+            android:text="@string/ir_registro" />
     </LinearLayout>
 </ScrollView>
