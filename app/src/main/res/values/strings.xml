@@ -14,7 +14,6 @@
     <string name="usuario">Correo de usuario</string>
     <string name="password">Contraseña</string>
     <string name="ingresar">Ingresar</string>
-    <string name="credenciales_demo">Usuario demo: admin@andesaventura.pe\nContraseña: 123456</string>
 
     <string name="nosotros_presentacion">Somos una empresa cusqueña de turismo de aventura fundada en 2015. Organizamos caminatas, sandboarding, canotaje y expediciones de alta montaña por todo el Perú con guías certificados y equipos de seguridad.</string>
     <string name="nosotros_mision">Brindar experiencias de aventura seguras, sostenibles y memorables, conectando a nuestros clientes con la naturaleza y la cultura andina.</string>
@@ -24,4 +23,10 @@
     <string name="contacto_telefono">+51 984 000 111</string>
     <string name="contacto_correo">reservas@andesaventura.pe</string>
     <string name="contacto_direccion">Av. El Sol 345, Cusco - Perú</string>
+    <string name="ir_registro">¿No tienes cuenta? Regístrate</string>
+    <string name="ir_login">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="titulo_registro">Crear cuenta</string>
+    <string name="subtitulo_registro">Regístrate para gestionar tus reservas</string>
+    <string name="registrarme">Registrarme</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
 </resources>

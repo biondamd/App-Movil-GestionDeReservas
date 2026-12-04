@@ -28,6 +28,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".ui.LoginActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ui.RegistroActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.MainActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.PaquetesActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.PaqueteDetalleActivity" android:screenOrientation="portrait" />
