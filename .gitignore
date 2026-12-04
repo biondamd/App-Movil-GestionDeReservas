@@ -8,3 +8,6 @@
 /captures/
 .externalNativeBuild/
 .cxx/
+
+# Firebase (no subir credenciales)
+app/google-services.json
