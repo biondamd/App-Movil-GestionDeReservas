@@ -31,10 +31,14 @@ Aplicación Android nativa en Kotlin para la empresa ficticia **Andes Aventura**
   ./gradlew installDebug
   ```
 
-Credenciales de prueba:
+## Firebase
 
-- **Usuario:** `admin@andesaventura.pe`
-- **Contraseña:** `123456`
+1. Crear un proyecto en https://console.firebase.google.com y agregar una app Android con el paquete `com.andesaventura.app`.
+2. Descargar `google-services.json` y copiarlo en la carpeta `app/`.
+3. En **Authentication**, habilitar el proveedor **Correo electrónico/contraseña**.
+4. En **Firestore Database**, crear la base de datos. La app usa las colecciones `usuarios` (perfil al registrarse) y `contactos` (formulario de contacto).
+
+No hay usuario de prueba: la cuenta se crea desde la pantalla **Regístrate**.
 
 ## Flujo de prueba
 
