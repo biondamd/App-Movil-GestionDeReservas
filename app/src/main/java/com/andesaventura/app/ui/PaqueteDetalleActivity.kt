@@ -3,6 +3,7 @@ package com.andesaventura.app.ui
 import android.content.Intent
 import android.os.Bundle
 import androidx.core.content.IntentCompat
+import com.andesaventura.app.adapter.PaqueteDestacadoAdapter
 import com.andesaventura.app.databinding.ActivityPaqueteDetalleBinding
 import com.andesaventura.app.model.Paquete
 
@@ -20,12 +21,13 @@ class PaqueteDetalleActivity : BaseActivity() {
         }
         configurarToolbar(binding.toolbar, paquete.nombre)
 
+        binding.ivImagen.setImageResource(PaqueteDestacadoAdapter.imagenDe(paquete))
         binding.tvNombre.text = paquete.nombre
         binding.tvDestino.text = paquete.destino
         binding.tvDescripcion.text = paquete.descripcion
-        binding.tvDuracion.text = "Duración: ${paquete.duracion}"
-        binding.tvPrecio.text = "Precio: S/ %.2f por persona".format(paquete.precio)
-        binding.tvPuntoEncuentro.text = "Punto de encuentro: ${paquete.puntoEncuentro}"
+        binding.tvDuracion.text = paquete.duracion
+        binding.tvPrecio.text = "S/ %.2f".format(paquete.precio)
+        binding.tvPuntoEncuentro.text = paquete.puntoEncuentro
 
         binding.btnVerMapa.setOnClickListener {
             startActivity(

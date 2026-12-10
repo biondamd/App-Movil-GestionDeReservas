@@ -1,63 +1,254 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo">
+    android:background="@color/fondo"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="?attr/actionBarSize" />
 
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            style="@style/Toolbar"
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            <!-- Foto principal -->
+            <ImageView
+                android:id="@+id/ivImagen"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_terrain" />
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Tarjeta"
+            <!-- Hoja de contenido que sube sobre la foto -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp">
+                android:layout_marginTop="-24dp"
+                android:background="@drawable/bg_sheet"
+                android:orientation="vertical"
+                android:padding="20dp">
 
+                <TextView
+                    android:id="@+id/tvNombre"
+                    style="@style/TextoTitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:id="@+id/tvDestino"
+                    style="@style/TextoParrafo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:drawablePadding="6dp"
+                    android:lineHeight="20sp"
+                    android:textColor="@color/naranja_aventura"
+                    android:textSize="15sp"
+                    app:drawableStartCompat="@drawable/ic_place"
+                    app:drawableTint="@color/naranja_aventura" />
+
+                <!-- Datos rápidos: duración y precio -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingBottom="72dp">
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal">
 
-                    <TextView android:id="@+id/tvNombre" style="@style/TextoTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" />
-                    <TextView android:id="@+id/tvDestino" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" android:textColor="@color/naranja_aventura" app:drawableStartCompat="@drawable/ic_place" app:drawableTint="@color/naranja_aventura" />
-                    <TextView android:id="@+id/tvDescripcion" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
-                    <TextView android:id="@+id/tvDuracion" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_schedule" app:drawableTint="@color/verde_andino" />
-                    <TextView android:id="@+id/tvPrecio" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_money" app:drawableTint="@color/verde_andino" />
-                    <TextView android:id="@+id/tvPuntoEncuentro" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_group" app:drawableTint="@color/verde_andino" />
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="@color/blanco"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:contentPadding="12dp"
+                        app:strokeColor="@color/verde_claro"
+                        app:strokeWidth="1dp">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnVerMapa"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_schedule"
+                                app:tint="@color/verde_andino" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Duración"
+                                android:textColor="@color/texto_secundario"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvDuracion"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/texto"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="@color/blanco"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:contentPadding="12dp"
+                        app:strokeColor="@color/verde_claro"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_money"
+                                app:tint="@color/verde_andino" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Precio por persona"
+                                android:textColor="@color/texto_secundario"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvPrecio"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/naranja_aventura"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+
+                <!-- Descripción -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Sobre esta aventura"
+                    android:textColor="@color/verde_andino"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvDescripcion"
+                    style="@style/TextoParrafo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineHeight="22sp"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="15sp" />
+
+                <!-- Punto de encuentro -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Punto de encuentro"
+                    android:textColor="@color/verde_andino"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:cardBackgroundColor="@color/blanco"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:contentPadding="12dp"
+                    app:strokeColor="@color/verde_claro"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Ver punto de encuentro"
-                        app:icon="@drawable/ic_map" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </ScrollView>
-    </LinearLayout>
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fabReservar"
-        android:layout_width="wrap_content"
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_place"
+                            app:tint="@color/naranja_aventura" />
+
+                        <TextView
+                            android:id="@+id/tvPuntoEncuentro"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:textColor="@color/texto"
+                            android:textSize="14sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVerMapa"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ver mapa"
+                            android:textColor="@color/verde_andino"
+                            app:icon="@drawable/ic_map"
+                            app:iconTint="@color/verde_andino" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Barra inferior fija: no tapa el contenido como el botón flotante -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
-        android:text="Reservar"
-        app:icon="@drawable/ic_calendar" />
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        app:cardBackgroundColor="@color/blanco"
+        app:cardCornerRadius="0dp"
+        app:cardElevation="12dp"
+        app:contentPadding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/fabReservar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:backgroundTint="@color/naranja_aventura"
+            android:text="Reservar ahora"
+            android:textColor="@color/blanco"
+            android:textSize="16sp"
+            app:icon="@drawable/ic_calendar"
+            app:iconTint="@color/blanco" />
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

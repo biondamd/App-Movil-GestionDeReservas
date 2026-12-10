@@ -24,14 +24,12 @@
             android:layout_height="120dp">
 
             <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:layout_gravity="bottom|start"
-                android:layout_margin="16dp"
-                android:alpha="0.9"
+                android:id="@+id/ivImagen"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_terrain"
-                app:tint="@color/blanco" />
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_terrain" />
 
             <TextView
                 android:id="@+id/tvDuracion"

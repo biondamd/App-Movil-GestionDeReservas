@@ -6,21 +6,25 @@ import android.widget.Toast
 import androidx.core.content.IntentCompat
 import com.andesaventura.app.data.PaqueteRepository
 import com.andesaventura.app.data.ReservaRepository
+import com.andesaventura.app.data.SessionManager
 import com.andesaventura.app.databinding.ActivityNuevaReservaBinding
 import com.andesaventura.app.model.Paquete
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
 
-/** Registro de cliente y reserva con validaciones visuales. */
+/** Registro de cliente y reserva con validaciones visuales. Guarda la reserva en Firestore. */
 class NuevaReservaActivity : BaseActivity() {
 
     private lateinit var binding: ActivityNuevaReservaBinding
     private val paquetes = PaqueteRepository.listar()
     private var paqueteElegido: Paquete? = null
+    private val db = FirebaseFirestore.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,8 +80,36 @@ class NuevaReservaActivity : BaseActivity() {
             .all { it.error == null }
         if (!valido) return
 
-        val reserva = ReservaRepository.agregar(nombre, telefono, paqueteElegido!!, fecha, personas!!)
-        Toast.makeText(this, "Reserva N° ${reserva.id} registrada", Toast.LENGTH_LONG).show()
-        finish()
+        val paquete = paqueteElegido ?: return
+        val cantidad = personas ?: return
+
+        val datos = hashMapOf(
+            "cliente" to nombre,
+            "telefono" to telefono,
+            "paquete" to paquete.nombre,
+            "destino" to paquete.destino,
+            "fechaViaje" to fecha,
+            "cantidadPersonas" to cantidad,
+            "precioPorPersona" to paquete.precio,
+            "total" to paquete.precio * cantidad,
+            "estado" to "PENDIENTE",
+            "puntoEncuentro" to paquete.puntoEncuentro,
+            "latitud" to paquete.latitud,
+            "longitud" to paquete.longitud,
+            "usuario" to SessionManager(this).correo,
+            "fechaRegistro" to FieldValue.serverTimestamp()
+        )
+
+        binding.btnGuardar.isEnabled = false
+        db.collection("reservas").add(datos)
+            .addOnSuccessListener {
+                val reserva = ReservaRepository.agregar(nombre, telefono, paquete, fecha, cantidad)
+                Toast.makeText(this, "Reserva N° ${reserva.id} registrada", Toast.LENGTH_LONG).show()
+                finish()
+            }
+            .addOnFailureListener {
+                binding.btnGuardar.isEnabled = true
+                Toast.makeText(this, "No se pudo guardar: ${it.localizedMessage}", Toast.LENGTH_LONG).show()
+            }
     }
 }

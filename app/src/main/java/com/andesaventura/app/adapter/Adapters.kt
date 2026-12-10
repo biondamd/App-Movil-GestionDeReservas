@@ -27,6 +27,7 @@ class PaqueteAdapter(
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val p = paquetes[position]
+        holder.binding.ivImagen.setImageResource(PaqueteDestacadoAdapter.imagenDe(p))
         holder.binding.tvNombre.text = p.nombre
         holder.binding.tvDestino.text = p.destino
         holder.binding.tvPrecio.text = "S/ %.2f · ${p.duracion}".format(p.precio)
