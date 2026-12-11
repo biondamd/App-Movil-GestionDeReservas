@@ -55,22 +55,30 @@ class ReservaAdapter(
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val r = reservas[position]
-        holder.binding.tvCliente.text = r.clienteNombre
-        holder.binding.tvDestino.text = "${r.destino} · ${r.fechaViaje}"
-        holder.binding.tvPersonas.text = "${r.cantidadPersonas} persona(s)"
-        pintarEstado(holder.binding.chipEstado, r.estadoReserva)
-        holder.binding.root.setOnClickListener { alPulsar(r) }
+        val b = holder.binding
+        val contexto = b.root.context
+
+        b.tvInicial.text = r.clienteNombre.trim().firstOrNull()?.uppercase() ?: "?"
+        b.tvCliente.text = r.clienteNombre
+        b.tvDestino.text = r.destino
+        b.tvFecha.text = r.fechaViaje
+        b.tvPersonas.text = if (r.cantidadPersonas == 1) "1 persona" else "${r.cantidadPersonas} personas"
+        b.vEstado.setBackgroundColor(ContextCompat.getColor(contexto, colorDe(r.estadoReserva)))
+        pintarEstado(b.chipEstado, r.estadoReserva)
+        b.root.setOnClickListener { alPulsar(r) }
     }
 
     companion object {
+        private fun colorDe(estado: EstadoReserva) = when (estado) {
+            EstadoReserva.PENDIENTE -> R.color.estado_pendiente
+            EstadoReserva.CONFIRMADO -> R.color.estado_confirmado
+            EstadoReserva.FINALIZADO -> R.color.estado_finalizado
+        }
+
         fun pintarEstado(chip: Chip, estado: EstadoReserva) {
-            val color = when (estado) {
-                EstadoReserva.PENDIENTE -> R.color.estado_pendiente
-                EstadoReserva.CONFIRMADO -> R.color.estado_confirmado
-                EstadoReserva.FINALIZADO -> R.color.estado_finalizado
-            }
             chip.text = estado.name
-            chip.chipBackgroundColor = ColorStateList.valueOf(ContextCompat.getColor(chip.context, color))
+            chip.chipBackgroundColor =
+                ColorStateList.valueOf(ContextCompat.getColor(chip.context, colorDe(estado)))
             chip.setTextColor(ContextCompat.getColor(chip.context, R.color.blanco))
         }
     }

@@ -13,9 +13,18 @@
         <item name="android:statusBarColor">@color/verde_andino_oscuro</item>
     </style>
 
+    <!-- Splash: mismo verde oscuro que el splash del sistema y que el inicio del login -->
     <style name="Theme.AndesAventura.Splash">
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:windowBackground">@color/verde_andino</item>
+        <item name="android:windowBackground">@color/verde_andino_oscuro</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/verde_andino_oscuro</item>
+    </style>
+
+    <!-- Login/Registro: evita el destello negro o blanco al entrar -->
+    <style name="Theme.AndesAventura.Login">
+        <item name="android:windowBackground">@color/verde_andino_oscuro</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/fondo</item>
     </style>
 
     <style name="Toolbar" parent="Widget.Material3.Toolbar">

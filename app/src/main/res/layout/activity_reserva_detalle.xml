@@ -16,42 +16,300 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Tarjeta"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
+            <!-- Cabecera -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:background="@drawable/bg_hero"
+                android:orientation="vertical"
+                android:padding="20dp">
 
-                <TextView android:id="@+id/tvCodigo" style="@style/TextoTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipEstado" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" />
-                <TextView android:id="@+id/tvCliente" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_person" app:drawableTint="@color/verde_andino" />
-                <TextView android:id="@+id/tvTelefono" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_phone" app:drawableTint="@color/verde_andino" />
-                <TextView android:id="@+id/tvDestino" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_terrain" app:drawableTint="@color/verde_andino" />
-                <TextView android:id="@+id/tvFecha" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_calendar" app:drawableTint="@color/verde_andino" />
-                <TextView android:id="@+id/tvPersonas" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_group" app:drawableTint="@color/verde_andino" />
-                <TextView android:id="@+id/tvPuntoEncuentro" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_place" app:drawableTint="@color/verde_andino" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCambiarEstado"
+                <LinearLayout
                     android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvCodigo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/blanco"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipEstado"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="false"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:chipMinHeight="30dp"
+                        app:chipStrokeColor="@color/blanco"
+                        app:chipStrokeWidth="1.5dp"
+                        app:ensureMinTouchTargetSize="false" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Cambiar estado"
-                    app:icon="@drawable/ic_work" />
+                    android:alpha="0.75"
+                    android:text="Destino"
+                    android:textColor="@color/blanco"
+                    android:textSize="12sp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnVerMapa"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                <TextView
+                    android:id="@+id/tvDestino"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Ver en el mapa"
-                    app:icon="@drawable/ic_map" />
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/blanco"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+
+            <!-- Fecha y personas -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Tarjeta"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    app:contentPadding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="@color/verde_andino" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Fecha de viaje"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvFecha"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/texto"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Tarjeta"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    app:contentPadding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_group"
+                            app:tint="@color/verde_andino" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Personas"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvPersonas"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/texto"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Cliente -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Tarjeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:contentPadding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvInicial"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_inicial"
+                        android:gravity="center"
+                        android:textColor="@color/verde_andino"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Cliente"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvCliente"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="@color/texto"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvTelefono"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btnLlamar"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_inicial"
+                        android:contentDescription="Llamar al cliente"
+                        android:foreground="?attr/selectableItemBackgroundBorderless"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_phone"
+                        app:tint="@color/verde_andino" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Punto de encuentro -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Tarjeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:contentPadding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_marginTop="2dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_place"
+                            app:tint="@color/naranja_aventura" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Punto de encuentro"
+                                android:textColor="@color/texto_secundario"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvPuntoEncuentro"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textColor="@color/texto"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVerMapa"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Ver en el mapa"
+                        app:icon="@drawable/ic_map" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCambiarEstado"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:text="Cambiar estado"
+                app:icon="@drawable/ic_work" />
+        </LinearLayout>
     </ScrollView>
 </LinearLayout>

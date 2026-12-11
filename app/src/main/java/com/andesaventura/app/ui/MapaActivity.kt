@@ -60,14 +60,25 @@ class MapaActivity : BaseActivity() {
 
     private fun dibujarPuntos() {
         val googleMap = mapa ?: return
-        PaqueteRepository.listar().forEach {
+        val punto = destino
+
+        if (punto != null) {
+            // Vino desde una reserva o paquete: solo su punto de encuentro
             googleMap.addMarker(
-                MarkerOptions().position(LatLng(it.latitud, it.longitud))
-                    .title(it.puntoEncuentro).snippet(it.nombre)
+                MarkerOptions().position(punto)
+                    .title(intent.getStringExtra(EXTRA_TITULO) ?: "Punto de encuentro")
             )
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(punto, 14f))
+        } else {
+            // Vino del menú general: todos los puntos de encuentro
+            PaqueteRepository.listar().forEach {
+                googleMap.addMarker(
+                    MarkerOptions().position(LatLng(it.latitud, it.longitud))
+                        .title(it.puntoEncuentro).snippet(it.nombre)
+                )
+            }
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(-12.5, -74.0), 5f))
         }
-        val centro = destino ?: LatLng(-12.5, -74.0)
-        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(centro, if (destino != null) 14f else 5f))
     }
 
     private fun solicitarUbicacion() {

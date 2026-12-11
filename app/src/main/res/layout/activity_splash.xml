@@ -1,38 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_header"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="32dp">
+    android:background="@color/verde_andino_oscuro">
 
     <ImageView
-        android:layout_width="160dp"
-        android:layout_height="160dp"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/ic_logo" />
+        android:id="@+id/ivFondo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_montana_colores" />
 
-    <TextView
-        style="@style/TextoTitulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/app_name"
-        android:textColor="@color/blanco" />
+    <View
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@drawable/bg_splash_overlay" />
 
-    <TextView
-        style="@style/TextoParrafo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:gravity="center"
-        android:text="@string/eslogan"
-        android:textColor="@color/blanco" />
+        android:orientation="vertical"
+        android:padding="32dp">
 
-    <ProgressBar
-        android:layout_width="wrap_content"
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="240dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:alpha="0"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/logo_andes" />
+
+        <View
+            android:id="@+id/lineaAcento"
+            android:layout_width="56dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="20dp"
+            android:alpha="0"
+            android:background="@color/naranja_aventura" />
+
+        <TextView
+            android:id="@+id/tvEslogan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:alpha="0"
+            android:gravity="center"
+            android:text="@string/eslogan"
+            android:textColor="@color/blanco"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progreso"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:indeterminateTint="@color/blanco" />
-</LinearLayout>
+        android:layout_gravity="bottom"
+        android:layout_marginStart="48dp"
+        android:layout_marginEnd="48dp"
+        android:layout_marginBottom="56dp"
+        android:max="100"
+        app:indicatorColor="@color/naranja_aventura"
+        app:trackColor="#33FFFFFF"
+        app:trackCornerRadius="4dp"
+        app:trackThickness="4dp" />
+</FrameLayout>

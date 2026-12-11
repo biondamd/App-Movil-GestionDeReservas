@@ -3,6 +3,7 @@ package com.andesaventura.app.ui
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
+import android.view.animation.DecelerateInterpolator
 import android.widget.Toast
 import com.andesaventura.app.databinding.ActivityLoginBinding
 import com.google.firebase.auth.FirebaseAuth
@@ -18,11 +19,24 @@ class LoginActivity : BaseActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ajustarBordesLogin(binding.root)
+        animarEntrada()
 
         binding.btnIngresar.setOnClickListener { validarIngreso() }
         binding.btnIrRegistro.setOnClickListener {
             startActivity(Intent(this, RegistroActivity::class.java))
         }
+    }
+
+    /** El logo aparece con fundido y la tarjeta del formulario sube desde abajo. */
+    private fun animarEntrada() = with(binding) {
+        val suave = DecelerateInterpolator(2f)
+        ivLogo.alpha = 0f; ivLogo.scaleX = 0.9f; ivLogo.scaleY = 0.9f
+        ivLogo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(600).setInterpolator(suave).start()
+        tvEslogan.alpha = 0f
+        tvEslogan.animate().alpha(1f).setStartDelay(250).setDuration(600).start()
+        cardLogin.translationY = 220f
+        cardLogin.alpha = 0f
+        cardLogin.animate().translationY(0f).alpha(1f).setStartDelay(150).setDuration(700).setInterpolator(suave).start()
     }
 
     private fun validarIngreso() {

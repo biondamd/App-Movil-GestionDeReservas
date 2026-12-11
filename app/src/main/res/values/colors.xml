@@ -13,4 +13,8 @@
     <color name="estado_pendiente">#F9A825</color>
     <color name="estado_confirmado">#2E7D32</color>
     <color name="estado_finalizado">#546E7A</color>
+
+    <!-- Fondos oscuros para splash y login -->
+    <color name="fondo_oscuro">#1F2023</color>
+    <color name="fondo_oscuro_2">#2B2D31</color>
 </resources>

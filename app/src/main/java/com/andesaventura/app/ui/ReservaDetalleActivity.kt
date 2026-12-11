@@ -1,7 +1,10 @@
 package com.andesaventura.app.ui
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import com.andesaventura.app.adapter.ReservaAdapter
 import com.andesaventura.app.data.ReservaRepository
 import com.andesaventura.app.databinding.ActivityReservaDetalleBinding
@@ -37,16 +40,25 @@ class ReservaDetalleActivity : BaseActivity() {
                     .putExtra(EXTRA_LONGITUD, reserva.longitud)
             )
         }
+        binding.btnLlamar.setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:${reserva.telefono}")))
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(this, "No hay una app de teléfono disponible", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun mostrar(reserva: Reserva) {
         binding.tvCodigo.text = "Reserva N° ${reserva.id}"
-        binding.tvCliente.text = "Cliente: ${reserva.clienteNombre}"
-        binding.tvTelefono.text = "Teléfono: ${reserva.telefono}"
-        binding.tvDestino.text = "Destino: ${reserva.destino}"
-        binding.tvFecha.text = "Fecha de viaje: ${reserva.fechaViaje}"
-        binding.tvPersonas.text = "Personas: ${reserva.cantidadPersonas}"
-        binding.tvPuntoEncuentro.text = "Punto de encuentro: ${reserva.puntoEncuentro}"
+        binding.tvInicial.text = reserva.clienteNombre.trim().firstOrNull()?.uppercase() ?: "?"
+        binding.tvCliente.text = reserva.clienteNombre
+        binding.tvTelefono.text = reserva.telefono
+        binding.tvDestino.text = reserva.destino
+        binding.tvFecha.text = reserva.fechaViaje
+        binding.tvPersonas.text =
+            if (reserva.cantidadPersonas == 1) "1 persona" else "${reserva.cantidadPersonas} personas"
+        binding.tvPuntoEncuentro.text = reserva.puntoEncuentro
         ReservaAdapter.pintarEstado(binding.chipEstado, reserva.estadoReserva)
     }
 
