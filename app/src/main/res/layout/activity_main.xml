@@ -25,9 +25,15 @@
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navView"
-        android:layout_width="wrap_content"
+        android:layout_width="300dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        android:background="@color/blanco"
         app:headerLayout="@layout/nav_header"
+        app:itemBackground="@drawable/bg_nav_item"
+        app:itemHorizontalPadding="28dp"
+        app:itemIconPadding="20dp"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
         app:menu="@menu/menu_drawer" />
 </androidx.drawerlayout.widget.DrawerLayout>

@@ -14,7 +14,8 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -22,65 +23,188 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView style="@style/TextoTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Consulta de salario" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilTrabajador"
-                style="@style/CampoDesplegable"
+            <!-- Cabecera -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Trabajador"
-                app:startIconDrawable="@drawable/ic_work">
+                android:background="@drawable/bg_hero"
+                android:orientation="vertical"
+                android:padding="24dp">
 
-                <AutoCompleteTextView
-                    android:id="@+id/actvTrabajador"
+                <TextView
+                    style="@style/TextoTitulo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:text="Consulta de salario"
+                    android:textColor="@color/blanco" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilHorasExtra"
-                style="@style/CampoTexto"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Horas extra del mes"
-                app:helperText="S/ 15.00 por hora extra"
-                app:startIconDrawable="@drawable/ic_schedule">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etHorasExtra"
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:maxLength="2" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="6dp"
+                    android:alpha="0.9"
+                    android:text="Elige un trabajador y calcula su sueldo neto del mes."
+                    android:textColor="@color/blanco"
+                    android:textSize="15sp" />
+            </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCalcular"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Ver salario"
-                app:icon="@drawable/ic_money" />
-
+            <!-- Formulario -->
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardResultado"
                 style="@style/Tarjeta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:visibility="gone">
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:contentPadding="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <TextView android:id="@+id/tvResNombre" style="@style/TextoTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" />
-                    <TextView android:id="@+id/tvResCargo" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/texto_secundario" />
-                    <TextView android:id="@+id/tvResDetalle" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
-                    <TextView android:id="@+id/tvResNeto" style="@style/TextoParrafo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/verde_andino" android:textStyle="bold" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilTrabajador"
+                        style="@style/CampoDesplegable"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="0dp"
+                        android:hint="Trabajador"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:startIconDrawable="@drawable/ic_work">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/actvTrabajador"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="none" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilHorasExtra"
+                        style="@style/CampoTexto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Horas extra del mes"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:helperText="S/ 15.00 por hora extra"
+                        app:startIconDrawable="@drawable/ic_schedule">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etHorasExtra"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:maxLength="2" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCalcular"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="16dp"
+                        android:text="Ver salario"
+                        android:textSize="16sp"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_money"
+                        app:iconGravity="textStart" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Resultado -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardResultado"
+                style="@style/Tarjeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:contentPadding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Trabajador -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_inicial"
+                            android:importantForAccessibility="no"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_person"
+                            app:tint="@color/verde_andino" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvResNombre"
+                                style="@style/TextoTitulo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="20sp" />
+
+                            <TextView
+                                android:id="@+id/tvResCargo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/texto_secundario"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="#E6E8E0" />
+
+                    <!-- Detalle -->
+                    <TextView
+                        android:id="@+id/tvResDetalle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="8dp"
+                        android:textColor="@color/texto"
+                        android:textSize="16sp" />
+
+                    <!-- Sueldo neto -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_hero"
+                        android:gravity="center"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/tvResNeto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/blanco"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
